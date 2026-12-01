@@ -1,7 +1,3 @@
-# 节点信息
-proxies:
-  - {name: 直连, type: direct}
-
 # webui面板
 external-controller: 127.0.0.1:9090
 secret: "991114"
