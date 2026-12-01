@@ -1,6 +1,6 @@
 # webui面板
 external-controller: 127.0.0.1:9090
-secret: "991114"
+secret: ""
 external-ui: /usr/share/zashboard
 #external-ui-name: zashboard
 #external-ui-url: "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip"
@@ -97,7 +97,7 @@ dns:
 proxy-groups:
   - name: 🚀 默认代理
     type: select
-    proxies: [♻️ 自动选择, ♻️ 美国自动, ♻️ 日本自动, ♻️ 韩国自动, ♻️ 狮城自动, ♻️ 港台自动, 🌐 全部节点, 直连]
+    proxies: [♻️ 自动选择, ♻️ 美国自动, ♻️ 日本自动, ♻️ 韩国自动, ♻️ 狮城自动, ♻️ 港台自动, 🌐 全部节点, DIRECT]
   - name: ♻️ 自动选择
     type: url-test
     include-all: true
@@ -161,21 +161,21 @@ proxy-groups:
 
   - name: 🚫 XXX
     type: select
-    proxies: [♻️ 自动选择, ♻️ 美国自动, ♻️ 日本自动, ♻️ 韩国自动, ♻️ 狮城自动, 🌐 全部节点, 直连]
+    proxies: [♻️ 自动选择, ♻️ 美国自动, ♻️ 日本自动, ♻️ 韩国自动, ♻️ 狮城自动, 🌐 全部节点, DIRECT]
   - name: 🌐 全部节点
     type: select
     include-all: true
     filter: '(?i)^(?!.*(剩余流量|套餐到期|直连|官网|客户端|电报|失联|订阅))'
   - name: 🎯 直连
     type: select
-    proxies: [直连, 🚀 默认代理]
+    proxies: [DIRECT, 🚀 默认代理]
 
 # 规则匹配
 # 此规则部分没有做防泄露处理，因为弊严重大于利！
 rules:
-  - GEOIP,lan,直连,no-resolve
-  - GEOIP,CN,直连,no-resolve
-  - RULE-SET,geosite-private,直连
+  - GEOIP,lan,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT,no-resolve
+  - RULE-SET,geosite-private,DIRECT
 
 # 广告拦截
   - RULE-SET,tiktok-ads,REJECT
@@ -194,57 +194,57 @@ rules:
   - RULE-SET,adblockfilters,REJECT
 
 # 优先处理内网与国内直连流量
-  - RULE-SET,geosite-aliyun,直连
-  - RULE-SET,geosite-bilibili,直连
-  - RULE-SET,geosite-bilibili2,直连
-  - RULE-SET,geosite-bilibili-CDN,直连
-  - RULE-SET,geosite-tiktok,直连
-  - RULE-SET,geosite-tencent,直连
-  - RULE-SET,geosite-netease,直连
-  - RULE-SET,geosite-alibaba,直连
-  - RULE-SET,geosite-baidu,直连
-  - RULE-SET,geosite-pinduoduo,直连
-  - RULE-SET,geosite-bing,直连
-  - RULE-SET,geosite-steam-cn,直连
-  - RULE-SET,geosite-ubisoft-cn,直连
-  - RULE-SET,geosite-gog-cn,直连
-  - RULE-SET,geosite-cn,直连
-  - RULE-SET,geolocation-cn,直连
+  - RULE-SET,geosite-aliyun,DIRECT
+  - RULE-SET,geosite-bilibili,DIRECT
+  - RULE-SET,geosite-bilibili2,DIRECT
+  - RULE-SET,geosite-bilibili-CDN,DIRECT
+  - RULE-SET,geosite-tiktok,DIRECT
+  - RULE-SET,geosite-tencent,DIRECT
+  - RULE-SET,geosite-netease,DIRECT
+  - RULE-SET,geosite-alibaba,DIRECT
+  - RULE-SET,geosite-baidu,DIRECT
+  - RULE-SET,geosite-pinduoduo,DIRECT
+  - RULE-SET,geosite-bing,DIRECT
+  - RULE-SET,geosite-steam-cn,DIRECT
+  - RULE-SET,geosite-ubisoft-cn,DIRECT
+  - RULE-SET,geosite-gog-cn,DIRECT
+  - RULE-SET,geosite-cn,DIRECT
+  - RULE-SET,geolocation-cn,DIRECT
 
 # 自定义直连规则
-  - DOMAIN-KEYWORD,shuyinfm,直连
-  - DOMAIN-KEYWORD,aikeu,直连
+  - DOMAIN-KEYWORD,shuyinfm,DIRECT
+  - DOMAIN-KEYWORD,aikeu,DIRECT
 
-  - DOMAIN-SUFFIX,yxssp.com,直连
+  - DOMAIN-SUFFIX,yxssp.com,DIRECT
 
 # 字节跳动/抖音系补充（geosite-cn 未覆盖的子域名）
-  - DOMAIN-SUFFIX,snssdk.com,直连
-  - DOMAIN-SUFFIX,douyin.com,直连
-  - DOMAIN-SUFFIX,douyinvod.com,直连
-  - DOMAIN-SUFFIX,douyinpic.com,直连
-  - DOMAIN-SUFFIX,amemv.com,直连
-  - DOMAIN-SUFFIX,zijieapi.com,直连
-  - DOMAIN-SUFFIX,bytedance.com,直连
-  - DOMAIN-SUFFIX,byteeffecttos.com,直连
-  - DOMAIN-SUFFIX,ecombdapi.com,直连
-  - DOMAIN-SUFFIX,ecombdimg.com,直连
-  - DOMAIN-SUFFIX,byteimg.com,直连
-  - DOMAIN-SUFFIX,bytednsdoc.com,直连
-  - DOMAIN-SUFFIX,volces.com,直连
-  - DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,直连
+  - DOMAIN-SUFFIX,snssdk.com,DIRECT
+  - DOMAIN-SUFFIX,douyin.com,DIRECT
+  - DOMAIN-SUFFIX,douyinvod.com,DIRECT
+  - DOMAIN-SUFFIX,douyinpic.com,DIRECT
+  - DOMAIN-SUFFIX,amemv.com,DIRECT
+  - DOMAIN-SUFFIX,zijieapi.com,DIRECT
+  - DOMAIN-SUFFIX,bytedance.com,DIRECT
+  - DOMAIN-SUFFIX,byteeffecttos.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdapi.com,DIRECT
+  - DOMAIN-SUFFIX,ecombdimg.com,DIRECT
+  - DOMAIN-SUFFIX,byteimg.com,DIRECT
+  - DOMAIN-SUFFIX,bytednsdoc.com,DIRECT
+  - DOMAIN-SUFFIX,volces.com,DIRECT
+  - DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,DIRECT
 
 # 小众国内域名
-  - DOMAIN-SUFFIX,yukiapi.com,直连
-  - DOMAIN-SUFFIX,peiyinzhushou.com,直连
-  - DOMAIN-SUFFIX,emojicombo.net,直连
-  - DOMAIN-SUFFIX,lingquan.cool,直连
-  - DOMAIN-SUFFIX,tooldone.com,直连
-  - DOMAIN-SUFFIX,xiaofrog.cn,直连
-  - DOMAIN-SUFFIX,wifilu.com,直连
-  - DOMAIN-SUFFIX,rainsee.cn,直连
-  - DOMAIN-SUFFIX,zjnav.com,直连
-  - DOMAIN-SUFFIX,zjnav.cc,直连
-  - DOMAIN-SUFFIX,dingyunwl.com,直连
+  - DOMAIN-SUFFIX,yukiapi.com,DIRECT
+  - DOMAIN-SUFFIX,peiyinzhushou.com,DIRECT
+  - DOMAIN-SUFFIX,emojicombo.net,DIRECT
+  - DOMAIN-SUFFIX,lingquan.cool,DIRECT
+  - DOMAIN-SUFFIX,tooldone.com,DIRECT
+  - DOMAIN-SUFFIX,xiaofrog.cn,DIRECT
+  - DOMAIN-SUFFIX,wifilu.com,DIRECT
+  - DOMAIN-SUFFIX,rainsee.cn,DIRECT
+  - DOMAIN-SUFFIX,zjnav.com,DIRECT
+  - DOMAIN-SUFFIX,zjnav.cc,DIRECT
+  - DOMAIN-SUFFIX,dingyunwl.com,DIRECT
 
 # 游戏平台
   - RULE-SET,geosite-steam,🎮 Game
